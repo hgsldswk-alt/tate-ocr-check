@@ -1,0 +1,14 @@
+name: ocr
+on: [workflow_dispatch, push]
+jobs:
+  ocr:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: swiftc -O ocr.swift -o ocr && ./ocr
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ocr
+          path: ocr.json
+          retention-days: 2
